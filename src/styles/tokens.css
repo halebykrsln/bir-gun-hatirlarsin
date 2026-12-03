@@ -1,0 +1,33 @@
+:root {
+  font-family: 'Segoe UI', sans-serif;
+  color: #343142;
+  background: #f8f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --color-bg: #f8f7fb;
+  --color-surface: #fff;
+  --color-text: #343142;
+  --color-muted: #9290a1;
+  --color-primary: #7a66d7;
+  --color-primary-dark: #6651c5;
+  --color-lilac: #eeeaff;
+  --color-pink: #ffe8ee;
+  --color-peach: #fff0e3;
+  --color-mint: #e4f5ed;
+  --color-yellow: #fff5d8;
+  --color-border: #efedf3;
+  --shadow-card: 0 8px 28px rgba(56, 43, 91, .055);
+  --shadow-soft: 0 4px 15px rgba(56, 43, 91, .07);
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+}

@@ -1,0 +1,1 @@
+.book-welcome-actions{display:flex;align-items:center;gap:10px}.book-welcome-actions .primary-button{padding:10px 13px;font-size:10px}@media(max-width:620px){.book-welcome-actions{gap:6px}.book-welcome-actions .primary-button{padding:9px;font-size:9px}.book-count{min-width:70px;padding:8px}}

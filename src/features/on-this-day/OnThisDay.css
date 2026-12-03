@@ -1,0 +1,66 @@
+.on-this-day-page{min-height:calc(100vh - 72px)}
+.otd-welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:27px}
+.otd-welcome h1{margin:9px 0 5px;color:#343142;font-size:29px;font-weight:800;letter-spacing:-.9px}
+.otd-welcome h1 span{color:#c5b4ed}
+.otd-date-picker{display:grid;gap:6px;color:#8f899d;font-size:10px;font-weight:650}
+.otd-date-picker input,.otd-empty label input{min-height:39px;padding:0 11px;border:1px solid #eeebf2;border-radius:11px;background:white;color:#625d70;font:inherit}
+.otd-year-list{position:relative;display:grid;gap:15px}
+.otd-year-group{display:grid;grid-template-columns:82px minmax(0,1fr);gap:22px;align-items:start}
+.otd-year-marker{position:sticky;top:20px;display:grid;justify-items:end;padding-top:18px;color:#7968c7}
+.otd-year-marker span{font-size:17px;font-weight:800}
+.otd-year-marker small{margin-top:3px;color:#a19cab;font-size:9px}
+.otd-year-memories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.otd-memory-card{min-width:0;min-height:145px;display:flex;align-items:stretch;overflow:hidden;padding:0;border:1px solid #efedf4;border-radius:17px;background:white;box-shadow:var(--shadow-card);text-align:left;transition:transform .18s,border-color .18s,box-shadow .18s}
+.otd-memory-card:hover{transform:translateY(-2px);border-color:#e0d8f5;box-shadow:0 11px 25px #382b5d12}
+.otd-card-art{width:112px;min-height:145px;position:relative;flex:none;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#fce8eb,#eee9ff);color:#d8a2b0;font-size:40px}
+.otd-card-art .memory-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.otd-card-copy{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:14px 14px 12px}
+.otd-card-category{padding:4px 7px;border-radius:7px;background:#f1edff;color:#7765c5;font-size:8px;font-weight:700}
+.otd-card-copy strong{max-width:100%;overflow:hidden;margin-top:8px;color:#433f50;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+.otd-card-description{display:-webkit-box;overflow:hidden;margin-top:5px;color:#918d9b;font-size:10px;line-height:1.55;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.otd-card-date{display:flex;align-items:center;gap:5px;margin-top:auto;padding-top:9px;color:#a09baa;font-size:8px}
+.otd-card-date i{width:3px;height:3px;margin:0 2px;border-radius:50%;background:#c9c3d4}
+.otd-empty{min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px;text-align:center;border:1px dashed #e6e1f0;border-radius:20px;background:#ffffffa6}
+.otd-empty-art{width:70px;height:70px;position:relative;display:grid;place-items:center;margin-bottom:15px;border-radius:23px;background:linear-gradient(135deg,#efebff,#fff0f3);color:#8673d2}
+.otd-empty-art span{position:absolute;right:8px;top:5px;color:#e3acaf;font-size:18px}
+.otd-empty h2{margin:0 0 7px;color:#494456;font-size:17px}
+.otd-empty p{max-width:390px;margin:0;color:#9995a4;font-size:11px;line-height:1.7}
+.otd-empty label{display:grid;gap:6px;margin-top:18px;color:#8f899d;font-size:10px;font-weight:650;text-align:left}
+.otd-overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:#29243b70;backdrop-filter:blur(5px)}
+.otd-detail{width:min(100%,620px);max-height:calc(100vh - 40px);overflow:auto;padding:24px;border:1px solid #f1edf6;border-radius:22px;background:white;box-shadow:0 24px 75px #241d3a33}
+.otd-detail header{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.otd-kicker{color:#927ed6;font-size:8px;font-weight:700;letter-spacing:1px}
+.otd-detail h2{margin:5px 0 0;color:#393548;font-size:21px}
+.otd-close,.otd-lightbox-close{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#f7f6fa;color:#817d8f}
+.otd-detail-meta{display:flex;align-items:center;gap:10px;margin-top:13px;color:#9995a4;font-size:10px}
+.otd-detail-meta span{display:flex;align-items:center;gap:6px}
+.otd-detail-meta span+span{padding:5px 8px;border-radius:8px;background:#f1edff;color:#7765c5}
+.otd-detail-description{margin:17px 0;color:#777384;font-size:12px;line-height:1.7;white-space:pre-wrap}
+.otd-detail-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px}
+.otd-detail-photos button{height:112px;position:relative;overflow:hidden;border-radius:12px;background:#f2eff8}
+.otd-detail-photos .memory-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.otd-detail-photos button>span{position:absolute;right:6px;bottom:6px;padding:4px 6px;border-radius:6px;background:#ffffffdc;color:#625b73;font-size:8px}
+.otd-no-photo{display:flex;align-items:center;gap:8px;padding:14px;border-radius:12px;background:#fbf8fc;color:#a09aaa;font-size:10px}
+.otd-lightbox{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:50px 20px 22px;background:#211d2dea;backdrop-filter:blur(8px)}
+.otd-lightbox-close{position:absolute;right:22px;top:20px;background:#ffffff20;color:white}
+.otd-lightbox-image{width:min(100%,1000px);height:min(76vh,760px);position:relative;overflow:hidden;border-radius:12px;background:#322d3d}
+.otd-lightbox-image .memory-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.otd-lightbox>span{color:#eeeaf5;font-size:10px}
+.otd-home-card{min-width:0;padding:16px;border:1px solid #f0eef4;border-radius:17px;background:white;box-shadow:var(--shadow-card)}
+.otd-home-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.otd-home-icon{width:35px;height:35px;flex:none;display:grid;place-items:center;border-radius:12px;background:#fff0e4;color:#db966e}
+.otd-home-heading h3{margin:3px 0 0;color:#484454;font-size:12px}
+.otd-home-link{display:flex;align-items:center;gap:4px;margin-left:auto;padding:6px 0;background:transparent;color:#7966cf;font-size:9px;font-weight:700;white-space:nowrap}
+.otd-home-list{display:grid;gap:8px}
+.otd-memory-card.is-compact{min-height:76px;border-radius:12px;box-shadow:none}
+.otd-memory-card.is-compact .otd-card-art{width:66px;min-height:76px;font-size:25px}
+.otd-memory-card.is-compact .otd-card-copy{padding:8px 10px}
+.otd-memory-card.is-compact .otd-card-category{padding:3px 6px;font-size:7px}
+.otd-memory-card.is-compact .otd-card-copy strong{margin-top:4px;font-size:10px}
+.otd-memory-card.is-compact .otd-card-description{display:none}
+.otd-memory-card.is-compact .otd-card-date{padding-top:4px;font-size:7px}
+.otd-home-empty{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:7px 9px;padding:7px 1px;color:#b29ad8}
+.otd-home-empty p{margin:0;color:#9995a4;font-size:9px;line-height:1.55}
+.otd-home-empty button{grid-column:2;justify-self:start;display:flex;align-items:center;gap:5px;padding:0;background:transparent;color:#7966cf;font-size:8px;font-weight:700}
+@media(max-width:850px){.otd-welcome{align-items:flex-start}}
+@media(max-width:620px){.on-this-day-page{padding:25px 16px 82px}.otd-welcome{flex-direction:column;gap:15px;margin-bottom:20px}.otd-welcome h1{font-size:24px}.otd-date-picker{width:100%}.otd-date-picker input{width:100%}.otd-year-group{grid-template-columns:45px minmax(0,1fr);gap:10px}.otd-year-marker{padding-top:12px}.otd-year-marker span{font-size:12px}.otd-year-marker small{font-size:7px}.otd-year-memories{grid-template-columns:1fr;gap:9px}.otd-memory-card{min-height:118px;border-radius:14px}.otd-card-art{width:88px;min-height:118px}.otd-card-copy{padding:11px}.otd-card-copy strong{font-size:11px}.otd-card-description{font-size:9px}.otd-empty{min-height:280px;padding:25px 18px}.otd-overlay{align-items:end;padding:0}.otd-detail{width:100%;max-height:90vh;padding:20px 17px max(18px,env(safe-area-inset-bottom));border-radius:22px 22px 0 0}.otd-detail h2{font-size:18px}.otd-detail-photos{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:7px}.otd-detail-photos button{height:95px}.otd-lightbox-image{height:70vh}.otd-lightbox-close{right:15px;top:15px}.otd-home-card{padding:13px}.otd-memory-card.is-compact{min-height:70px}.otd-memory-card.is-compact .otd-card-art{min-height:70px}}
