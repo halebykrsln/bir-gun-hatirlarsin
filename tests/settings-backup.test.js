@@ -25,8 +25,28 @@ function setupLocalStorage() {
 test('profil ve kullanıcı adı LocalStorage üzerinden yenileme sonrası okunur', () => {
   setupLocalStorage()
   saveProfile({ displayName: 'Deniz Arı', photoId: 'profile-photo' })
-  assert.deepEqual(getProfile(), { displayName: 'Deniz Arı', photoId: 'profile-photo' })
-  assert.deepEqual(getProfile(), { displayName: 'Deniz Arı', photoId: 'profile-photo' })
+  assert.deepEqual(getProfile(), { displayName: 'Deniz Arı', photoId: 'profile-photo', onboardingComplete: true })
+  assert.deepEqual(getProfile(), { displayName: 'Deniz Arı', photoId: 'profile-photo', onboardingComplete: true })
+})
+
+test('ilk ziyaret ad ister, kayıttan sonra yenileme ve aynı tarayıcı ziyareti istemez', () => {
+  const firstBrowser = setupLocalStorage()
+  assert.deepEqual(getProfile(), DEFAULT_PROFILE)
+  saveProfile({ displayName: '  Deniz  ', photoId: null })
+  assert.deepEqual(getProfile(), { displayName: 'Deniz', photoId: null, onboardingComplete: true })
+
+  globalThis.window = { localStorage: memoryStorage() }
+  assert.deepEqual(getProfile(), DEFAULT_PROFILE)
+  assert.ok(firstBrowser.getItem(settingsStorageKeys.profile))
+})
+
+test('eski varsayılan Elif profili ad geçişini gösterirken fotoğraf kimliğini korur', () => {
+  const storage = setupLocalStorage()
+  storage.setItem(settingsStorageKeys.profile, JSON.stringify({ displayName: 'Elif Yılmaz', photoId: 'kept-photo' }))
+  assert.deepEqual(getProfile(), { displayName: 'Elif Yılmaz', photoId: 'kept-photo', onboardingComplete: false })
+  saveProfile({ displayName: 'Yeni ad', photoId: getProfile().photoId })
+  assert.equal(getProfile().photoId, 'kept-photo')
+  assert.equal(getProfile().onboardingComplete, true)
 })
 
 test('tema tercihi kalıcıdır ve kategori ekleme/silme listesi saklanır', () => {

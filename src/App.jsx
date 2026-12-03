@@ -14,6 +14,7 @@ import Timeline from './features/timeline/Timeline.jsx'
 import TimeCapsules from './features/time-capsules/TimeCapsules.jsx'
 import OnThisDay, { OnThisDayHighlights } from './features/on-this-day/OnThisDay.jsx'
 import Settings from './features/settings/Settings.jsx'
+import Onboarding from './features/onboarding/Onboarding.jsx'
 import { base64ToBlob, createBackupData, mergeUniqueById, validateBackup } from './features/settings/backupUtils.js'
 import { getCapsuleStatus } from './features/time-capsules/capsuleUtils.js'
 import { formatMemoryDate, getMemoryPhotoIds } from './features/memories/memoryUtils.js'
@@ -193,6 +194,16 @@ function App() {
     setProfile(DEFAULT_PROFILE)
     setCategories([...DEFAULT_MEMORY_CATEGORIES])
     setTheme('light')
+  }
+
+  function handleOnboardingComplete(displayName) {
+    const nextProfile = persistProfile({ displayName, photoId: profile.photoId })
+    setProfile(nextProfile)
+    setActivePage('Ana Sayfa')
+  }
+
+  if (!profile.onboardingComplete) {
+    return <Onboarding onComplete={handleOnboardingComplete} />
   }
 
   return (
