@@ -185,16 +185,3 @@ Yapay zeka tarafından önerilen çıktılar geliştirme sürecinde değerlendir
 
 ![Bir Gün Hatırlarsın - Profil ve Ayarlar](docs/screenshots/ayarlar.png)
 
-## Bilinen Eksikler
-
-- Ana sayfadaki "Toplam anı" ve "Bu ay" sayıları ile menüdeki kapsül sayacı şu an sabit örnek değerlerdir.
-- Ana sayfada, kullanıcının anılarının yanında üç örnek anı kartı gösterilir.
-- Üst çubuktaki arama ve bildirim düğmeleri henüz işlevsel değildir. Arama, Anı Defterim ve Zaman Çizelgesi sayfalarında çalışır.
-- Anı Defterim'deki kategori filtresi, kullanıcının sonradan eklediği kategorileri listelemez.
-
-## Geliştirici
-
-Web Geliştirme ve Yapay Zeka eğitimi kapsamında hazırlanmıştır.
-
-**Proje:** Bir Gün Hatırlarsın  
-**Teknolojiler:** React, Vite ve JavaScript
