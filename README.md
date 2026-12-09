@@ -2,6 +2,9 @@
 
 **Bugününü biriktir, gelecekte yeniden yaşa.**
 
+**Canlı Uygulama:** https://bir-gun-hatirlarsin.vercel.app/  
+**Kaynak Kod:** https://github.com/halebykrsln/bir-gun-hatirlarsin
+
 Bir Gün Hatırlarsın, kullanıcıların günlük yaşamlarında biriktirdikleri anıları fotoğraflarıyla birlikte kaydedebilecekleri, geçmişe dönüp eski anılarını yeniden keşfedebilecekleri ve gelecekte kendilerine mesajlar bırakabilecekleri kişisel bir dijital anı defteri uygulamasıdır.
 
 ## Proje Hakkında
@@ -12,7 +15,8 @@ Uygulama tamamen tarayıcı tarafında çalışır. Kullanıcı verileri LocalSt
 
 ## Özellikler
 
-- **Ana Sayfa:** Son eklenen anıları, genel istatistikleri ve geçmişten bugüne ait anıları görüntüleme.
+- **İlk Kullanım:** Açılışta kullanıcının adını alan karşılama ekranı.
+- **Ana Sayfa:** Son anıları, yaklaşan zaman kapsüllerini ve geçmişte bugüne ait anıları görüntüleme.
 - **Anı Ekleme:** Başlık, tarih, kategori, açıklama ve fotoğraflarla yeni anılar oluşturma.
 - **Anı Defteri:** Kaydedilen anıları listeleme, arama, filtreleme, düzenleme ve silme.
 - **Zaman Tüneli:** Anıları kronolojik olarak görüntüleme ve tarihe göre inceleme.
@@ -30,10 +34,13 @@ Uygulama tamamen tarayıcı tarafında çalışır. Kullanıcı verileri LocalSt
 | Vite | Geliştirme ortamı ve uygulama derleme |
 | JavaScript | Uygulama mantığı ve etkileşimler |
 | HTML5 | Sayfa yapısı |
-| CSS3 | Tasarım ve responsive arayüz |
+| CSS3 (saf CSS) | Tasarım ve responsive arayüz |
 | LocalStorage | Metin tabanlı verilerin ve tercihlerin saklanması |
 | IndexedDB | Fotoğraf ve medya dosyalarının saklanması |
 | Lucide React | Arayüz ikonları |
+| ESLint | Kod kalitesi kontrolü |
+| Node.js test runner | Birim testleri |
+| Vercel | Uygulamanın yayınlanması |
 | Git ve GitHub | Sürüm kontrolü ve kaynak kod yönetimi |
 
 ## Kurulum
@@ -86,6 +93,36 @@ Kod kalitesini kontrol etmek için:
 npm run lint
 ```
 
+Testleri çalıştırmak için:
+
+```bash
+node --test tests/*.test.js
+```
+
+## Proje Yapısı
+
+```text
+src/
+├── app/                 # Menü tanımları
+├── components/layout/   # Kenar menüsü
+├── features/            # Anılar, zaman çizelgesi, kapsüller, ayarlar vb.
+├── storage/             # LocalStorage ve IndexedDB işlemleri
+├── styles/              # Tema ve renk değişkenleri
+├── App.jsx              # Sayfa geçişleri ve uygulama durumu
+└── main.jsx             # Giriş noktası
+tests/                   # Birim testleri
+```
+
+## Veri Modeli
+
+| Veri | Alanlar | Saklandığı yer |
+|---|---|---|
+| Anı | id, title, description, date, category, photoIds, createdAt, updatedAt | LocalStorage |
+| Zaman kapsülü | id, title, message, category, createdAt, unlockAt, imageId, openedAt | LocalStorage |
+| Profil | displayName, photoId, onboardingComplete | LocalStorage |
+| Tercihler | Tema ve anı kategorileri | LocalStorage |
+| Fotoğraf | id, blob, name, type | IndexedDB |
+
 ## Veri Saklama ve Gizlilik
 
 Uygulama backend veya harici veritabanı kullanmamaktadır.
@@ -116,27 +153,44 @@ Projenin planlama, geliştirme ve hata ayıklama aşamalarında yapay zeka araç
 - Hata ayıklama ve kod düzenlemeleri.
 - Testlerin ve üretim derlemesinin kontrol edilmesi.
 
+**Claude:**
+- README dokümantasyonunun düzenlenmesi.
+- Ek ekran görüntülerinin örnek verilerle hazırlanması.
+
 Yapay zeka tarafından önerilen çıktılar geliştirme sürecinde değerlendirilmiş, gerekli düzenlemeler yapılarak projeye dahil edilmiştir.
 
 ## Ekran Görüntüleri
 
-Projenin arayüzünden alınan ekran görüntüleri aşağıda paylaşılacaktır.
+### Ana Sayfa
 
-> Bu bölüme uygulamanın ana sayfasından en az bir ekran görüntüsü ekleyin.
-
-Örnek dosya konumu:
-
-`docs/screenshots/anasayfa.png`
-
-```markdown
 ![Bir Gün Hatırlarsın - Ana Sayfa](docs/screenshots/anasayfa.png)
-```
 
-## Canlı Demo
+### Anı Defterim
 
-Projenin canlı bağlantısı yayınlama işlemi tamamlandıktan sonra eklenecektir.
+![Bir Gün Hatırlarsın - Anı Defterim](docs/screenshots/ani-defterim.png)
 
-**Canlı Uygulama:** https://bir-gun-hatirlarsin.vercel.app/
+### Zaman Çizelgesi
+
+![Bir Gün Hatırlarsın - Zaman Çizelgesi](docs/screenshots/zaman-cizelgesi.png)
+
+### Zaman Kapsülleri
+
+![Bir Gün Hatırlarsın - Zaman Kapsülleri](docs/screenshots/zaman-kapsulleri.png)
+
+### Geçmişten Bugün
+
+![Bir Gün Hatırlarsın - Geçmişten Bugün](docs/screenshots/gecmisten-bugun.png)
+
+### Profil ve Ayarlar
+
+![Bir Gün Hatırlarsın - Profil ve Ayarlar](docs/screenshots/ayarlar.png)
+
+## Bilinen Eksikler
+
+- Ana sayfadaki "Toplam anı" ve "Bu ay" sayıları ile menüdeki kapsül sayacı şu an sabit örnek değerlerdir.
+- Ana sayfada, kullanıcının anılarının yanında üç örnek anı kartı gösterilir.
+- Üst çubuktaki arama ve bildirim düğmeleri henüz işlevsel değildir. Arama, Anı Defterim ve Zaman Çizelgesi sayfalarında çalışır.
+- Anı Defterim'deki kategori filtresi, kullanıcının sonradan eklediği kategorileri listelemez.
 
 ## Geliştirici
 
